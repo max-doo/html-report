@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>个人 Agent 进入“云端电脑”阶段，竞争已从模型转向权限</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+/* Tier 3 Utilitarian · Academic & Technical Deep Research Preset */
+:root {
+  --paper: #F6F8FA;
+  --band: #EAEFF4;
+  --band-deep: #DFEAEE;
+  --ink: #0F172A;
+  --ink2: #2B3645;
+  --mute: #424E5E;
+  --hair: #C9D4DF;
+  --accent: #0E5A5A;
+  --accent-text: #0B4747;
+  --accent-2: #B5461B;
+  --accent-2-text: #852F0F;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; -webkit-font-smoothing: antialiased; background: var(--paper); color: var(--ink); }
+body {
+  font-family: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 15.5px;
+  line-height: 1.74;
+  color: var(--ink2);
+  background: var(--paper);
+  overflow-x: clip;
+}
+
+.page {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 64px clamp(24px, 8.5vw, 108px) 92px;
+}
+
+/* 12-column open canvas grid */
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 24px; }
+.span-12 { grid-column: span 12; }
+.span-9  { grid-column: span 9; }
+.span-8  { grid-column: span 8; }
+.span-7  { grid-column: span 7; }
+.span-6  { grid-column: span 6; }
+.span-5  { grid-column: span 5; }
+.span-4  { grid-column: span 4; }
+.span-3  { grid-column: span 3; }
+.measure { max-width: 68ch; }
+
+/* Typography (CJK Serif display + Sans body + Mono data) */
+.kicker, .sec-kicker {
+  display: block;
+  font-family: "JetBrains Mono", "Noto Sans SC", monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--accent-text);
+  margin-bottom: 10px;
+}
+
+h1, h2 {
+  font-family: "Noto Serif SC", "Songti SC", Georgia, serif;
+  color: var(--ink);
+  text-wrap: balance;
+}
+h1 { font-size: clamp(30px, 3.8vw, 46px); line-height: 1.2; font-weight: 900; letter-spacing: -0.02em; margin-bottom: 18px; }
+h2 { font-size: clamp(22px, 2.3vw, 29px); line-height: 1.32; font-weight: 700; margin-bottom: 16px; }
+h3 { font-family: "Noto Sans SC", sans-serif; font-size: 16.5px; line-height: 1.42; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+
+p { max-width: 68ch; color: var(--ink2); margin-bottom: 14px; }
+p:last-child { margin-bottom: 0; }
+strong { color: var(--ink); font-weight: 600; }
+a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { color: var(--ink); }
+
+.mono, code { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--accent-text); }
+
+/* Hero */
+.hero { padding-bottom: 40px; border-bottom: 2px solid var(--ink); margin-bottom: 8px; }
+.hero-main { align-items: end; }
+.deck { font-size: 17px; line-height: 1.66; color: var(--ink2); max-width: 64ch; }
+.emphasis-block { border-left: 2px solid var(--accent); padding: 4px 0 4px 20px; }
+.emphasis-num { font-family: "JetBrains Mono", "Noto Serif SC", monospace; font-size: clamp(42px, 4.8vw, 62px); font-weight: 600; line-height: 1.06; letter-spacing: -0.03em; color: var(--accent-text); white-space: nowrap; margin-bottom: 10px; }
+.emphasis-cap { font-size: 13.5px; line-height: 1.56; color: var(--mute); }
+
+.meta-strip {
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hair);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  font-size: 12.5px;
+  color: var(--mute);
+}
+.meta-strip strong { color: var(--ink); font-weight: 600; }
+
+/* Single-rule verdict strip (zero double borders) */
+.verdict-strip { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--hair); }
+.verdict-label { font-family: "JetBrains Mono", "Noto Sans SC", monospace; font-size: 12.5px; font-weight: 600; color: var(--accent-text); margin-bottom: 6px; }
+.verdict-item p { font-size: 14px; line-height: 1.64; }
+
+/* Sections */
+section { padding: 46px 0; border-bottom: 1px solid var(--hair); }
+section.no-border { border-bottom: none; }
+.sec-split-head { grid-column: span 4; }
+.sec-split-head p { font-size: 14.5px; line-height: 1.66; color: var(--mute); }
+.sec-split-body { grid-column: span 8; }
+
+/* Open semantic pillars (hairline top only, zero cards) */
+.pillar { border-top: 1px solid var(--hair); padding-top: 16px; }
+.pillar-accent { border-top: 2px solid var(--accent); padding-top: 16px; }
+.pillar-alert { border-top: 2px solid var(--accent-2); padding-top: 16px; }
+.pillar-tag { display: block; font-family: "JetBrains Mono", "Noto Sans SC", monospace; font-size: 12px; font-weight: 600; color: var(--accent-text); margin-bottom: 6px; }
+.pillar-alert .pillar-tag { color: var(--accent-2-text); }
+.pillar p, .pillar-accent p, .pillar-alert p { font-size: 14px; line-height: 1.66; }
+
+/* Open horizontal KPI strip */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  padding: 20px 0;
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+  margin: 24px 0;
+}
+.kpi-val { font-family: "JetBrains Mono", monospace; font-size: 26px; font-weight: 600; color: var(--ink); line-height: 1.15; margin-bottom: 6px; }
+.kpi-val.accent { color: var(--accent-text); }
+.kpi-val.alert { color: var(--accent-2-text); }
+.kpi-desc { font-size: 12.5px; line-height: 1.52; color: var(--mute); }
+
+/* Clean lists */
+ul.clean-list, ol.clean-list { list-style: none; margin: 10px 0 18px; }
+ul.clean-list li, ol.clean-list li { position: relative; padding-left: 20px; margin-bottom: 10px; font-size: 14.5px; line-height: 1.68; color: var(--ink2); max-width: 66ch; }
+ul.clean-list li::before { content: ""; position: absolute; left: 0; top: 11px; width: 7px; height: 2px; background: var(--accent); }
+ol.clean-list { counter-reset: item; }
+ol.clean-list li { counter-increment: item; padding-left: 28px; }
+ol.clean-list li::before { content: counter(item) "."; position: absolute; left: 0; font-family: "JetBrains Mono", monospace; font-size: 13px; font-weight: 600; color: var(--accent-text); }
+
+/* Figures (3-layer anatomy: title + sub -> SVG -> subtle source note) */
+figure { margin: 28px 0 8px; padding-top: 18px; border-top: 1px solid var(--hair); width: 100%; }
+.fig-head { margin-bottom: 16px; }
+.fig-title { font-family: "Noto Sans SC", sans-serif; font-size: 16px; font-weight: 700; color: var(--ink); line-height: 1.4; margin-bottom: 4px; }
+.fig-sub { font-size: 13px; color: var(--mute); line-height: 1.55; }
+figure svg { display: block; width: 100%; height: auto; overflow: visible; }
+figcaption { margin-top: 12px; font-size: 12px; line-height: 1.58; color: var(--mute); }
+
+/* Booktabs three-line open tables */
+.table-wrap { width: 100%; overflow-x: auto; margin-top: 22px; }
+.table-caption { font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 10px; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.58; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+thead th { text-align: left; font-size: 12.5px; font-weight: 700; color: var(--ink); padding: 11px 14px 11px 0; border-bottom: 1px solid var(--ink); vertical-align: bottom; white-space: nowrap; }
+tbody td { padding: 11px 14px 11px 0; border-bottom: 1px solid var(--hair); vertical-align: top; color: var(--ink2); }
+tbody tr:last-child td { border-bottom: none; }
+td.lead { font-weight: 600; color: var(--ink); white-space: nowrap; }
+td.num, th.num { font-family: "JetBrains Mono", "Noto Sans SC", monospace; font-size: 13px; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* Technical / Formula Spec Block (only for technical/quantitative topics) */
+.schema-spec { border-left: 2px solid var(--accent); padding: 6px 0 6px 18px; margin: 14px 0 18px; font-family: "JetBrains Mono", "Noto Sans SC", monospace; font-size: 13px; line-height: 1.65; color: var(--ink); overflow-x: auto; }
+
+/* Full-bleed Tinted Pull Band (restrained climax, at most 1 per report) */
+.pull-band {
+  margin: 0 calc(-1 * clamp(24px, 8.5vw, 108px));
+  padding: 44px clamp(24px, 8.5vw, 108px);
+  background: var(--band);
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+}
+.pull-quote { font-family: "Noto Serif SC", Georgia, serif; font-size: clamp(20px, 2.2vw, 27px); line-height: 1.42; font-weight: 700; color: var(--ink); text-wrap: balance; margin-bottom: 14px; }
+.pull-note { font-family: "JetBrains Mono", "Noto Sans SC", monospace; font-size: 13px; color: var(--accent-2-text); font-weight: 600; padding-left: 14px; border-left: 3px solid var(--accent-2); line-height: 1.62; }
+
+/* Sources */
+footer.refs { padding-top: 38px; border-top: 2px solid var(--ink); }
+.sources-list { padding-left: 22px; column-count: 2; column-gap: 36px; font-size: 12.5px; line-height: 1.64; color: var(--mute); }
+.sources-list li { margin-bottom: 8px; break-inside: avoid; }
+
+@media (max-width: 960px) {
+  .span-9, .span-8, .span-7, .span-6, .span-5, .span-4, .span-3, .sec-split-head, .sec-split-body { grid-column: span 12; }
+  .emphasis-block { border-left: none; border-top: 2px solid var(--accent); padding: 14px 0 0; margin-top: 16px; }
+  .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sources-list { column-count: 1; }
+}
+@media (max-width: 560px) {
+  .kpi-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+
+  <header class="hero">
+    <div class="grid hero-main">
+      <div class="span-8">
+        <span class="kicker">个人智能体研究 · 从聊天助手到执行系统</span>
+        <h1>个人 Agent 进入“云端电脑”阶段，竞争已从模型转向权限</h1>
+        <p class="deck">OpenAI、Meta、Google 与国内厂商在 2026 年把个人 Agent 推向持续执行：它们拥有长期记忆、后台任务与跨应用操作能力。真正的分水岭，不再是谁更会回答，而是谁能在可审计的边界内交出执行权。</p>
+        <div class="meta-strip">
+          <span><strong>样本范围：</strong>2026 年 5 款代表性 Personal Agent</span>
+          <span><strong>核心方法：</strong>官方发布说明与产品文档横向对照</span>
+        </div>
+      </div>
+      <div class="span-4">
+        <div class="emphasis-block">
+          <div class="emphasis-num">24/7</div>
+          <div class="emphasis-cap">头部产品公开承诺的常驻运行方式：OpenAI dot 称“全天候”，Gemini Spark 称“24 小时运行”，Meta Muse 说明关闭应用后仍会继续工作。</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="grid">
+    <div class="sec-split-head">
+      <span class="sec-kicker">能力重心的迁移</span>
+      <h2>用户要的不是更长的回答，而是一段可托付的执行时间</h2>
+      <p>个人 Agent 的产品形态正在从“对话窗口”变成“持续运行的任务容器”。模型仍然决定能力上限，但记忆、触发与权限决定这项能力能否跨越真实场景。</p>
+    </div>
+    <div class="sec-split-body measure">
+      <p>过去的产品边界停在“生成内容”；现在，云电脑、浏览器、电话和已连接应用让 Agent 能直接改变外部状态。发信、下单、预约与代表用户沟通，把一次模型判断变成了现实世界里的动作。</p>
+      <ul class="clean-list">
+        <li><strong>记忆延长了上下文：</strong>偏好越完整，删除、纠错与过期信息管理就越重要。</li>
+        <li><strong>主动触发改变了默认值：</strong>Agent 不再等待指令，而是在后台寻找可以帮忙的事情。</li>
+        <li><strong>执行面放大了错误：</strong>一次外部动作，胜过一百次文本幻觉；审批、凭证隔离与审计轨迹因此成为产品能力。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="no-border">
+    <div class="grid">
+      <div class="span-12">
+        <span class="sec-kicker">执行栈与控制面</span>
+        <h2>模型只占中间一层，能否托付取决于外围四层如何咬合</h2>
+        <p class="measure">触发层把意图变成任务，编排层决定路径，记忆层延续上下文，执行层改变外部状态；右侧控制面则决定这些动作在什么条件下被允许发生。</p>
+      </div>
+
+      <div class="span-12">
+        <figure>
+          <div class="fig-head">
+            <div class="fig-title">图 1：个人 Agent 的四层执行栈，模型只是中间的一层</div>
+            <div class="fig-sub">自上而下观察用户意图如何变成外部动作；右侧列出与每一层同时发生的控制机制</div>
+          </div>
+          <svg viewBox="0 0 900 360" width="100%" role="img" aria-label="个人 Agent 四层执行栈与权限控制面示意图">
+            <rect x="20" y="14" width="574" height="64" fill="#EAEFF4" />
+            <line x1="20" y1="14" x2="20" y2="78" stroke="#0E5A5A" stroke-width="4" />
+            <text x="38" y="40" font-size="14" font-weight="700" fill="#0F172A">触发层 · 用户指令、日程事件与后台发现</text>
+            <text x="38" y="62" font-size="12.5" fill="#2B3645">把一次提问变成可接续的任务，也决定 Agent 何时主动靠近用户</text>
+
+            <rect x="20" y="92" width="574" height="68" fill="#DFEAEE" />
+            <line x1="20" y1="92" x2="20" y2="160" stroke="#0E5A5A" stroke-width="4" />
+            <text x="38" y="119" font-size="14" font-weight="700" fill="#0F172A">编排层 · 模型、工具选择与多步计划</text>
+            <text x="38" y="141" font-size="12.5" fill="#2B3645">决定做什么、调用哪个应用、何时停下来请求用户确认</text>
+
+            <rect x="20" y="174" width="574" height="64" fill="#EAEFF4" />
+            <line x1="20" y1="174" x2="20" y2="238" stroke="#0E5A5A" stroke-width="4" />
+            <text x="38" y="200" font-size="14" font-weight="700" fill="#0F172A">记忆层 · 偏好、历史与可撤回的个人上下文</text>
+            <text x="38" y="222" font-size="12.5" fill="#2B3645">跨渠道延续上下文，也形成隐私、过期信息与误记风险</text>
+
+            <rect x="20" y="252" width="574" height="74" fill="#DFEAEE" />
+            <line x1="20" y1="252" x2="20" y2="326" stroke="#B5461B" stroke-width="4" />
+            <text x="38" y="278" font-size="14" font-weight="700" fill="#0F172A">执行层 · 云电脑、浏览器、电话与已授权应用</text>
+            <text x="38" y="300" font-size="12.5" fill="#2B3645">动作会改变外部状态：发信、下单、预约、修改资料或代表用户沟通</text>
+
+            <line x1="624" y1="14" x2="624" y2="326" stroke="#C9D4DF" stroke-width="1.5" />
+            <text x="646" y="38" font-size="13.5" font-weight="700" fill="#0F172A">同时发生的控制面</text>
+
+            <text x="646" y="70" font-size="12.5" font-weight="600" fill="#0B4747">身份 · 凭证隔离</text>
+            <text x="646" y="90" font-size="12" fill="#424E5E">密码不进入模型上下文</text>
+
+            <text x="646" y="126" font-size="12.5" font-weight="600" fill="#0B4747">权限 · 最小授权</text>
+            <text x="646" y="146" font-size="12" fill="#424E5E">读、写、发送分级别开放</text>
+
+            <text x="646" y="182" font-size="12.5" font-weight="600" fill="#0B4747">审批 · 关键动作暂停</text>
+            <text x="646" y="202" font-size="12" fill="#424E5E">下单、发信前回到人类</text>
+
+            <line x1="646" y1="228" x2="872" y2="228" stroke="#B5461B" stroke-width="2" />
+            <text x="646" y="256" font-size="12.5" font-weight="700" fill="#852F0F">审计 · 可追溯与可撤回</text>
+            <text x="646" y="276" font-size="12" fill="#424E5E">每一步都要能解释、定位与停止</text>
+            <text x="646" y="304" font-size="12" fill="#424E5E">模型决定能力上限；</text>
+            <text x="646" y="322" font-size="12" fill="#424E5E">控制面决定能力能否发生。</text>
+          </svg>
+          <figcaption>来源：OpenAI dot、Meta Muse、Google Gemini Spark、千问 Go 与小豆官方发布说明整理。图示为研究框架，不代表厂商内部实现。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full-bleed Tinted Pull Band (restrained highlight, zero jarring dark slab) -->
+  <aside class="pull-band">
+    <div class="grid">
+      <div class="span-8">
+        <span class="kicker" style="color: var(--accent-2-text);">编辑部判断 · 自主性的边界</span>
+        <div class="pull-quote">个人 Agent 的护城河，不是它能做多少事，而是它知道什么时候不该做。</div>
+        <p style="max-width: 62ch;">当 Agent 从回答走向执行，产品竞争就从模型能力表转向权限设计：谁能让用户用更低负担给出更高授权，谁才真正拿到高频任务。</p>
+      </div>
+      <div class="span-4" style="align-self: center;">
+        <div class="pull-note">
+          控制面决策：<br>
+          把不可逆动作交给人类，把可观察、可撤回的动作交给 Agent。
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <section class="no-border">
+    <div class="grid">
+      <div class="span-12">
+        <span class="sec-kicker">产品样本横向对照</span>
+        <h2>五款产品都在扩张执行面，但控制面的成熟度并不相同</h2>
+      </div>
+      <div class="span-12 table-wrap">
+        <div class="table-caption">表 1：代表性 Personal Agent 的执行能力与权限设计对照</div>
+        <table>
+          <thead>
+            <tr>
+              <th>产品</th>
+              <th class="num">公开时间</th>
+              <th>执行面</th>
+              <th>记忆与主动能力</th>
+              <th>控制机制</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="lead">OpenAI dot</td>
+              <td class="num">2026-09-29</td>
+              <td>自有云电脑与浏览器，可连接 4000+ 应用。</td>
+              <td>跨渠道保留上下文；后台用只读工具进行主动研究。</td>
+              <td>自定义规则、发送或购买前审批、Activity View 进度追踪。</td>
+            </tr>
+            <tr>
+              <td class="lead">Meta Muse</td>
+              <td class="num">2026-09-08</td>
+              <td>独立 Muse Secure VM 与专属浏览器，可代为操作外部服务。</td>
+              <td>记住长期偏好；关闭应用后继续任务，遇到变化再回来。</td>
+              <td>Sentinel 独立审查、敏感操作前确认、完整审计轨迹、一次性支付卡。</td>
+            </tr>
+            <tr>
+              <td class="lead">Google Spark</td>
+              <td class="num">2026-05-20</td>
+              <td>云端运行，接入 Gmail、Docs、Slides 等 Workspace 工具。</td>
+              <td>24 小时主动执行；合上电脑或锁屏后仍可在后台工作。</td>
+              <td>用户选择是否开启及连接哪些应用；购物、发信等高风险动作先询问。</td>
+            </tr>
+            <tr>
+              <td class="lead">千问 Go 助手</td>
+              <td class="num">2026-10</td>
+              <td>在阿里生态与授权平台内查询、比较方案、联系服务方并完成预约。</td>
+              <td>围绕具体生活事务执行，覆盖订单、价保、出行与本地服务。</td>
+              <td>操作发生在授权平台内；公开资料对完整权限模型披露有限。</td>
+            </tr>
+            <tr>
+              <td class="lead">豆包小豆智能体</td>
+              <td class="num">2026-11-24</td>
+              <td>豆包体系内邀请制公测，面向生活服务与个人事务执行。</td>
+              <td>长期记忆、主动补货提醒、目标拆解与按时发送资料。</td>
+              <td>下单前由用户确认；代打电话限定餐厅、酒店、门店等场景。</td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="font-size: 12.5px; color: var(--mute); margin-top: 10px;">口径说明：表中“执行面”与“控制机制”仅依据厂商公开发布说明或公开报道整理；千问 Go 的完整权限设计尚缺少同等颗粒度的官方白皮书。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="sec-split-head">
+      <span class="sec-kicker">控制面设计</span>
+      <h2>真正拉开差距的，是给 Agent 一套拒绝机制</h2>
+      <p>个人 Agent 的风险不在于回答错误，而在于把一个看似合理的判断直接变成不可逆的外部动作。</p>
+    </div>
+    <div class="sec-split-body measure">
+      <p>从五款产品的公开说明看，控制面正在前移：权限不再是事后的合规文档，而是任务开始前的可用范围、执行中的暂停点和结束后的审计记录。</p>
+      <ol class="clean-list">
+        <li><strong>先定义可观察性：</strong>后台主动研究的读取范围、任务进度和触发原因必须可查看，否则用户无法判断 Agent 是在帮忙，还是在扩大暴露面。</li>
+        <li><strong>再定义不可逆动作：</strong>发信、下单、支付、预约和代表用户通话需要不同的审批阈值；“统一确认”会把高频场景变成疲劳点击。</li>
+        <li><strong>最后定义撤回：</strong>撤销一次任务不等于删除记忆、收回凭证或恢复外部状态；产品需要把这三件事拆开设计。</li>
+      </ol>
+      <p>这也解释了为什么“能连接 4000 款应用”不是完整的竞争力。连接数量扩大的是能力面，权限粒度决定的是可托付面；后者更难被发布会演示，却更接近真实使用。</p>
+    </div>
+  </section>
+
+  <section class="no-border">
+    <div class="grid">
+      <div class="span-12">
+        <span class="sec-kicker">规模化前的硬约束</span>
+        <h2>从可用到敢用，个人 Agent 还要跨过四道工程门槛</h2>
+      </div>
+      <div class="span-3 pillar-accent">
+        <span class="pillar-tag">身份</span>
+        <h3>Agent 必须有自己的账号边界</h3>
+        <p>独立身份、凭证托管与最小授权，决定它是否能接触组织数据而不冒充真人。</p>
+      </div>
+      <div class="span-3 pillar">
+        <span class="pillar-tag">审计</span>
+        <h3>后台行为也要留下可读轨迹</h3>
+        <p>用户需要知道它看过什么、为什么触发、哪些动作已经发生，而不是只看到最终结果。</p>
+      </div>
+      <div class="span-3 pillar">
+        <span class="pillar-tag">恢复</span>
+        <h3>撤销要覆盖记忆与外部状态</h3>
+        <p>一次错误预约、一次误发消息，和一次错误记忆需要不同的恢复路径。</p>
+      </div>
+      <div class="span-3 pillar-alert">
+        <span class="pillar-tag">责任</span>
+        <h3>谁批准，谁承担最后一道责任</h3>
+        <p>当 Agent 代表个人或企业行动，审批链与责任归属必须比模型输出更清楚。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="no-border">
+    <div class="grid">
+      <div class="span-8">
+        <span class="sec-kicker">证据边界</span>
+        <h2>这份报告比较的是公开设计意图，不是已完成的可靠性</h2>
+        <p>五款产品仍处在分阶段开放、邀请制公测或区域灰度阶段。本文不把厂商的“可以做到”当作稳定可用，也不以发布会案例替代独立压力测试；结论只用于判断竞争重心的迁移。</p>
+        <p>截至 2026 年 11 月 29 日，公开资料足以确认的方向是：执行环境、长期记忆与权限审计正在同时产品化，而独立第三方对长时运行可靠性的验证仍然稀缺。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="refs">
+    <span class="kicker">核心参考文献与官方产品说明</span>
+    <ol class="sources-list">
+      <li><a href="https://openai.com/zh-Hans-CN/index/introducing-dots/">OpenAI：dot 正式登场</a>，2026-09-29。</li>
+      <li><a href="https://about.fb.com/newsroom/introducing-muse-personal-ai-agent">Meta：Introducing Muse</a>，2026-09-08。</li>
+      <li><a href="https://blog.google/intl/zh-tw/products/explore-get-answers/gemini-apps-all-up/">Google：Gemini 應用程式代理能力再升級</a>，2026-05-20。</li>
+      <li><a href="https://www.ce.cn/cysc/newmain/yc/jsxw/202610/t20261013_3256194.shtml">中国经济网：千问升级个人 AI 助理，推出 Personal Agent「千问 Go！」</a>，2026-10-13。</li>
+      <li><a href="https://www.beijing.gov.cn/fuwu/lqfw/gggs/202611/t20261124_4957049.html">北京市人民政府：豆包“上新” 个人 AI 助力“小豆”开启公测</a>，2026-11-24。</li>
+    </ol>
+  </footer>
+
+</main>
+</body>
+</html>

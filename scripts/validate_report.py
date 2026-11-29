@@ -10,6 +10,11 @@ import os
 import re
 import sys
 
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+if hasattr(sys.stderr, "reconfigure"):
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
 PROHIBITED_H2_TERMS = [
     "引言", "概述", "方法论", "总结", "前言", "结论", "背景", "结语", "附录",
     "introduction", "overview", "methodology", "conclusion", "summary", "background"

@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>算力扩张撞上电网：AI 基建的下一笔钱流向哪里</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Tier 3 Utilitarian · Business, Strategy & Financial Analysis Preset */
+:root {
+  --paper: #F2F4F3;
+  --band: #E5E9E8;
+  --ink: #15191F;
+  --ink2: #303740;
+  --mute: #464E57;
+  --hair: #C8D0D4;
+  --accent: #1D4ED8;
+  --accent-soft: #7694E3;
+  --accent-text: #173DA8;
+  --accent-2: #C85032;
+  --accent-2-text: #89311E;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; -webkit-font-smoothing: antialiased; background: var(--paper); color: var(--ink); }
+body {
+  font-family: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  font-size: 15.5px;
+  line-height: 1.72;
+  color: var(--ink2);
+  background: var(--paper);
+  overflow-x: clip;
+}
+
+.page {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 60px clamp(24px, 8.5vw, 108px) 92px;
+}
+
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 24px; }
+.span-12 { grid-column: span 12; }
+.span-8  { grid-column: span 8; }
+.span-7  { grid-column: span 7; }
+.span-6  { grid-column: span 6; }
+.span-5  { grid-column: span 5; }
+.span-4  { grid-column: span 4; }
+.span-3  { grid-column: span 3; }
+.measure { max-width: 68ch; }
+
+.kicker, .sec-kicker {
+  display: block;
+  font-family: "IBM Plex Mono", "Noto Sans SC", monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--accent-text);
+  margin-bottom: 10px;
+}
+
+h1, h2, h3 { font-family: "Inter", "Noto Sans SC", sans-serif; color: var(--ink); text-wrap: balance; }
+h1 { font-size: clamp(30px, 3.8vw, 46px); font-weight: 800; line-height: 1.18; letter-spacing: -0.025em; margin-bottom: 18px; }
+.nowrap { white-space: nowrap; }
+h2 { font-size: clamp(22px, 2.2vw, 28px); font-weight: 700; line-height: 1.3; letter-spacing: -0.015em; margin-bottom: 16px; }
+h3 { font-size: 16px; font-weight: 700; line-height: 1.42; margin-bottom: 8px; }
+p { max-width: 68ch; color: var(--ink2); margin-bottom: 14px; }
+p:last-child { margin-bottom: 0; }
+strong { color: var(--ink); font-weight: 600; }
+a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+
+.hero { padding-bottom: 40px; border-bottom: 2px solid var(--ink); }
+.hero-main { align-items: end; }
+.deck { font-size: 17px; line-height: 1.65; color: var(--ink2); max-width: 64ch; }
+.emphasis-block { border-left: 2px solid var(--accent); padding: 4px 0 4px 20px; }
+.emphasis-num { font-family: "IBM Plex Mono", monospace; font-size: clamp(42px, 4.8vw, 60px); font-weight: 600; line-height: 1.06; letter-spacing: -0.03em; color: var(--accent-text); white-space: nowrap; margin-bottom: 8px; }
+.emphasis-cap { font-size: 13.5px; line-height: 1.54; color: var(--mute); }
+
+.meta-strip { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--hair); display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 12.5px; color: var(--mute); }
+.meta-strip strong { color: var(--ink); }
+
+section { padding: 44px 0; border-bottom: 1px solid var(--hair); }
+section.no-border { border-bottom: none; }
+.sec-split-head { grid-column: span 4; }
+.sec-split-body { grid-column: span 8; }
+
+.kpi-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding: 20px 0; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); margin: 24px 0; }
+.kpi-val { font-family: "IBM Plex Mono", monospace; font-size: 26px; font-weight: 600; color: var(--ink); line-height: 1.15; margin-bottom: 6px; }
+.kpi-val.accent { color: var(--accent-text); }
+.kpi-val.alert { color: var(--accent-2-text); }
+.kpi-desc { font-size: 12.5px; line-height: 1.5; color: var(--mute); }
+
+.pillar { border-top: 1px solid var(--hair); padding-top: 16px; }
+.pillar-accent { border-top: 2px solid var(--accent); padding-top: 16px; }
+.pillar-alert { border-top: 2px solid var(--accent-2); padding-top: 16px; }
+.pillar-tag { display: block; font-family: "IBM Plex Mono", "Noto Sans SC", monospace; font-size: 12px; font-weight: 600; color: var(--accent-text); margin-bottom: 6px; }
+.pillar-alert .pillar-tag { color: var(--accent-2-text); }
+
+figure { margin: 28px 0 8px; padding-top: 18px; border-top: 1px solid var(--hair); width: 100%; }
+.fig-head { margin-bottom: 16px; }
+.fig-title { font-size: 16px; font-weight: 700; color: var(--ink); line-height: 1.4; margin-bottom: 4px; }
+.fig-sub { font-size: 13px; color: var(--mute); line-height: 1.55; }
+figure svg { display: block; width: 100%; height: auto; overflow: visible; }
+figcaption { margin-top: 12px; font-size: 12px; color: var(--mute); line-height: 1.55; }
+
+.table-wrap { width: 100%; overflow-x: auto; margin-top: 22px; }
+.table-caption { font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 10px; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.58; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+thead th { text-align: left; font-family: "IBM Plex Mono", "Noto Sans SC", monospace; font-size: 12.5px; font-weight: 600; color: var(--ink); padding: 11px 14px 11px 0; border-bottom: 1px solid var(--ink); white-space: nowrap; }
+tbody td { padding: 11px 14px 11px 0; border-bottom: 1px solid var(--hair); vertical-align: top; color: var(--ink2); }
+tbody tr:last-child td { border-bottom: none; }
+td.lead { font-weight: 600; color: var(--ink); white-space: nowrap; }
+td.num, th.num { font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.pull-band { margin: 0 calc(-1 * clamp(24px, 8.5vw, 108px)) 44px; padding: 44px clamp(24px, 8.5vw, 108px); background: var(--band); border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
+.pull-quote { max-width: 58ch; font-size: clamp(20px, 2.2vw, 27px); font-weight: 700; line-height: 1.42; color: var(--ink); text-wrap: balance; }
+
+footer.refs { padding-top: 38px; border-top: 2px solid var(--ink); }
+.sources-list { column-count: 2; column-gap: 36px; padding-left: 22px; font-size: 12.5px; line-height: 1.64; color: var(--mute); }
+.sources-list li { margin-bottom: 8px; break-inside: avoid; }
+
+@media (max-width: 960px) {
+  .span-8, .span-7, .span-6, .span-5, .span-4, .span-3, .sec-split-head, .sec-split-body { grid-column: span 12; }
+  .emphasis-block { border-left: none; border-top: 2px solid var(--accent); padding: 14px 0 0; margin-top: 16px; }
+  .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sources-list { column-count: 1; }
+}
+</style>
+
+<style id="theme-palette">
+:root {
+  --paper: #F2F4F3;
+  --band: #E5E9E8;
+  --band-deep: #D7DEDC;
+  --ink: #15191F;
+  --ink2: #303740;
+  --mute: #464E57;
+  --hair: #C8D0D4;
+  --accent: #1D4ED8;
+  --accent-soft: #7694E3;
+  --accent-text: #173DA8;
+  --accent-2: #C85032;
+  --accent-2-text: #89311E;
+}
+</style>
+
+<style id="showcase-layout">
+.page { padding-top: 48px; }
+.hero { padding-bottom: 32px; }
+.deck { max-width: 62ch; }
+.kpi-row.compact {
+  margin: 18px 0 0;
+  padding: 16px 0;
+}
+.kpi-row.compact .kpi-val { font-size: 23px; }
+.cover-section {
+  padding-top: 28px;
+  padding-bottom: 30px;
+}
+.cover-section h2 { max-width: 34ch; }
+.cover-figure {
+  margin-top: 18px;
+  padding-top: 16px;
+}
+.split-section { padding: 38px 0; }
+.pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+.pillar-grid p,
+.judgement-grid p {
+  margin-top: 8px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--mute);
+}
+.judgement-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.timeline-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.timeline-grid h3 { font-size: 15px; }
+.timeline-grid p {
+  font-size: 13.5px;
+  line-height: 1.66;
+  color: var(--mute);
+}
+.period {
+  display: block;
+  margin-bottom: 7px;
+  font-family: "IBM Plex Mono", "Noto Sans SC", monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--accent-text);
+}
+.method-note {
+  max-width: 72ch;
+  margin-top: 18px;
+  font-size: 12.5px;
+  line-height: 1.62;
+  color: var(--mute);
+}
+@media (max-width: 960px) {
+  .pillar-grid,
+  .judgement-grid,
+  .timeline-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .pillar-grid,
+  .judgement-grid,
+  .timeline-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+
+  <header class="hero">
+    <div class="grid hero-main">
+      <div class="span-8">
+        <span class="kicker">AI 基建与电力产业链 · 商业研报</span>
+        <h1>算力扩张撞上电网：<span class="nowrap">AI 基建</span>的下一笔钱流向哪里</h1>
+        <p class="deck">2026 年八大 CSP 资本开支预计超过 7100 亿美元。数据中心两到五年就能建成，新增输电线路却常要十年以上：AI 基建的稀缺项，正从 GPU 转向可交付的电力。</p>
+        <div class="meta-strip">
+          <span><strong>研究范围：</strong>全球 AI 数据中心、发电与输配电</span>
+          <span><strong>数据口径：</strong>IEA、TrendForce、UNECE；截至 2026-11-29</span>
+        </div>
+      </div>
+      <div class="span-4">
+        <div class="emphasis-block">
+          <div class="emphasis-num">950 TWh</div>
+          <div class="emphasis-cap">IEA 基准情景下，2030 年全球数据中心用电量；2025 年为 485 TWh，五年接近翻倍。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="span-12 kpi-row compact">
+        <div>
+          <div class="kpi-val accent">+61%</div>
+          <div class="kpi-desc">八大 CSP 2026 年资本开支同比增速，TrendForce 预测</div>
+        </div>
+        <div>
+          <div class="kpi-val">3%</div>
+          <div class="kpi-desc">数据中心占 2030 年全球用电量，IEA 基准情景</div>
+        </div>
+        <div>
+          <div class="kpi-val">11×</div>
+          <div class="kpi-desc">2020—2025 年 AI 服务器功率密度增幅，IEA 估算</div>
+        </div>
+        <div>
+          <div class="kpi-val alert">10 年+</div>
+          <div class="kpi-desc">新增输电线路的常见建设周期，UNECE 报告</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="cover-section">
+    <div class="grid">
+      <div class="span-12">
+        <span class="sec-kicker">需求曲线</span>
+        <h2>资本开支可以按年跳升，电网容量却不能按年复制</h2>
+      </div>
+      <div class="span-12">
+        <figure class="cover-figure">
+          <div class="fig-head">
+            <div class="fig-title">图 1：数据中心用电量在五年内接近翻倍</div>
+            <div class="fig-sub">2025 年为 IEA 估算值，2030 年为基准情景预测；横轴单位为 TWh</div>
+          </div>
+          <svg viewBox="0 0 900 230" width="100%" role="img" aria-label="全球数据中心用电量从 2025 年 485 TWh 增至 2030 年 950 TWh">
+            <line x1="140" y1="38" x2="140" y2="174" stroke="#15191F" stroke-width="1.2" />
+            <line x1="310" y1="38" x2="310" y2="174" stroke="#C8D0D4" stroke-width="1" stroke-dasharray="3 3" />
+            <line x1="480" y1="38" x2="480" y2="174" stroke="#C8D0D4" stroke-width="1" stroke-dasharray="3 3" />
+            <line x1="650" y1="38" x2="650" y2="174" stroke="#C8D0D4" stroke-width="1" stroke-dasharray="3 3" />
+            <line x1="820" y1="38" x2="820" y2="174" stroke="#C8D0D4" stroke-width="1" stroke-dasharray="3 3" />
+
+            <text x="140" y="195" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#464E57">0</text>
+            <text x="310" y="195" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#464E57">250</text>
+            <text x="480" y="195" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#464E57">500</text>
+            <text x="650" y="195" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#464E57">750</text>
+            <text x="820" y="195" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#464E57">1,000</text>
+
+            <text x="126" y="76" text-anchor="end" font-size="13.5" font-weight="600" fill="#15191F">2025</text>
+            <rect x="140" y="58" width="330" height="32" fill="#7694E3" />
+            <text x="486" y="80" font-family="IBM Plex Mono, monospace" font-size="13.5" font-weight="600" fill="#173DA8">485 TWh</text>
+
+            <text x="126" y="140" text-anchor="end" font-size="13.5" font-weight="600" fill="#15191F">2030E</text>
+            <rect x="140" y="122" width="646" height="32" fill="#1D4ED8" />
+            <text x="798" y="144" font-family="IBM Plex Mono, monospace" font-size="13.5" font-weight="600" fill="#173DA8">950 TWh</text>
+
+            <line x1="470" y1="42" x2="470" y2="174" stroke="#C85032" stroke-width="1.5" stroke-dasharray="5 3" />
+            <text x="480" y="28" font-size="12" font-weight="600" fill="#89311E">2025 基准</text>
+            <text x="798" y="112" text-anchor="end" font-size="12" fill="#464E57">2030 年约占全球用电 3%</text>
+          </svg>
+          <figcaption>数据来源：IEA《Key Questions on Energy and AI》执行摘要（2026）。2030 为基准情景，不是既成事实。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid split-section">
+    <div class="sec-split-head">
+      <span class="sec-kicker">瓶颈迁移</span>
+      <h2>真正卡住项目的，是把电送进机柜的最后几公里</h2>
+      <p>总量缺口之外，更现实的问题是负荷出现在哪里、何时能接上，以及谁愿意为长周期容量提前买单。</p>
+    </div>
+    <div class="sec-split-body measure">
+      <p>IEA 的预测同时给出两个速度：数据中心总用电量五年约翻倍，AI 专项用电量则接近三倍增长。更快的不是“多建几座电厂”，而是单柜功率密度：2020—2025 年 AI 服务器功率密度提高 11 倍，到 2027 年单个先进机柜的峰值需求可能相当于 65 户家庭。</p>
+      <p>供给侧却按另一套时钟运行。UNECE 指出，大型数据中心通常可在 2—5 年内建成并接入电网，新增输电线路却常需 10 年以上。项目可以先把服务器买回来，但只有拿到并网许可、可调度容量和关键电气设备，GPU 才能变成收入。</p>
+      <p>政策已经开始追赶。IEA 统计了 134 项与数据中心接入电力系统相关的政策与监管安排，其中近 40% 在最近 12 个月内发布或实施；但真正约束运营的容量合同、需求响应和“自带电源”机制，仍只在少数市场成型。</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="grid">
+      <div class="span-12">
+        <span class="sec-kicker">供给侧的四个交付闸门</span>
+        <h2>发电、并网、设备和合同，任何一环延迟都会推迟收入确认</h2>
+        <p class="measure">资本开支只是需求宣言。项目能否按期上线，取决于四类交付能力是否同时到位。</p>
+      </div>
+      <div class="span-12">
+        <div class="pillar-grid">
+          <div class="pillar-accent">
+            <span class="pillar-tag">并网容量</span>
+            <h3>选址先看电网，不只看地价</h3>
+            <p>大型负荷集中在少数电力充裕节点，连接队列、许可和局部网络容量正在决定项目排期。</p>
+          </div>
+          <div class="pillar-accent">
+            <span class="pillar-tag">可调度电源</span>
+            <h3>24/7 负荷需要 firm power</h3>
+            <p>风光增量无法单独覆盖全天候算力，天然气、核电长期合同、储能与燃料电池进入组合方案。</p>
+          </div>
+          <div class="pillar-accent">
+            <span class="pillar-tag">关键设备</span>
+            <h3>功率密度抬高设备规格</h3>
+            <p>变压器、开关柜、UPS 与液冷系统的交付能力，正在从配套项变成项目关键路径。</p>
+          </div>
+          <div class="pillar-accent">
+            <span class="pillar-tag">电力合同</span>
+            <h3>采购权上移到 CFO</h3>
+            <p>长期 PPA、容量合同、需求响应与自带电源，把电力从运营成本变成融资与选址问题。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="no-border">
+    <div class="grid">
+      <div class="span-12">
+        <span class="sec-kicker">利润池迁移</span>
+        <h2>短期赚设备与交付的钱，中期赚容量与合同的钱</h2>
+        <p class="measure">以下为基于 IEA 瓶颈清单的产业链映射，不是市场规模预测。</p>
+      </div>
+      <div class="span-12">
+        <div class="timeline-grid">
+          <div class="pillar">
+            <span class="period">0—2 年</span>
+            <h3>先通电，才有算力收入</h3>
+            <p>变压器、开关柜、母线、UPS、液冷与 EPC 最先受益。订单兑现取决于交付能力，而不是概念覆盖。</p>
+          </div>
+          <div class="pillar">
+            <span class="period">2—5 年</span>
+            <h3>容量与并网服务重定价</h3>
+            <p>可调度电源、储能、并网服务与运维合同的价值上升，能否锁定长期容量成为项目收益率的分水岭。</p>
+          </div>
+          <div class="pillar">
+            <span class="period">5 年以上</span>
+            <h3>输电与基荷电源决定上限</h3>
+            <p>输电扩容、核电与小型模块化反应堆的受益周期更长，也更依赖许可、政策和长期购电安排。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="grid">
+      <div class="span-12">
+        <span class="sec-kicker">口径核对</span>
+        <h2>四个“七千亿”与两个用电数字，不能混着比较</h2>
+      </div>
+      <div class="span-12 table-wrap">
+        <div class="table-caption">表 1：AI 基建关键数字的口径边界</div>
+        <table>
+          <thead>
+            <tr>
+              <th>指标</th>
+              <th class="num">数值</th>
+              <th class="num">时点</th>
+              <th>统计口径</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="lead">数据中心用电</td>
+              <td class="num">485 TWh</td>
+              <td class="num">2025</td>
+              <td>IEA 对全球数据中心的估算值，含 AI 与传统负载。</td>
+            </tr>
+            <tr>
+              <td class="lead">数据中心用电</td>
+              <td class="num">950 TWh</td>
+              <td class="num">2030E</td>
+              <td>IEA 基准情景，约占全球用电 3%；AI 专项用电约增至 3 倍。</td>
+            </tr>
+            <tr>
+              <td class="lead">超大规模运营商资本开支</td>
+              <td class="num">&gt;7,000 亿美元</td>
+              <td class="num">2026E</td>
+              <td>IEA 口径，主要投向新数据中心；与 TrendForce 的八大 CSP 数值不可相加。</td>
+            </tr>
+            <tr>
+              <td class="lead">八大 CSP 资本开支</td>
+              <td class="num">&gt;7,100 亿美元</td>
+              <td class="num">2026E</td>
+              <td>TrendForce 口径，覆盖 Google、AWS、Meta、Microsoft、Oracle、Tencent、Alibaba、Baidu。</td>
+            </tr>
+            <tr>
+              <td class="lead">数据中心建设</td>
+              <td class="num">2—5 年</td>
+              <td class="num">常规</td>
+              <td>UNECE 报告，指大型设施从建设到并网的常见周期。</td>
+            </tr>
+            <tr>
+              <td class="lead">新增输电线路</td>
+              <td class="num">10 年以上</td>
+              <td class="num">常规</td>
+              <td>UNECE 报告，指扩建输电线路和其他电网基础设施的常见周期。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="span-12">
+        <p class="method-note">说明：IEA 的 7000 亿美元是“超大规模运营商”整体口径；TrendForce 的 7100 亿美元是“全球八大 CSP”合计口径。两者覆盖对象和统计边界不同，不能相加，也不能据此推导单一公司的资本开支。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="no-border">
+    <div class="grid">
+      <div class="span-12">
+        <span class="sec-kicker">投资含义</span>
+        <h2>看 AI 基建，不能只看服务器出货，还要看电力兑现</h2>
+      </div>
+      <div class="span-12">
+        <div class="judgement-grid">
+          <div class="pillar-alert">
+            <span class="pillar-tag">判断一</span>
+            <h3>并网能力进入估值分母</h3>
+            <p>同样的算力预算，能按期通电的项目才有现金流；并网许可和长期容量合同会拉开项目质量差距。</p>
+          </div>
+          <div class="pillar-alert">
+            <span class="pillar-tag">判断二</span>
+            <h3>设备景气不等于全链景气</h3>
+            <p>关键电气设备供不应求，但缺乏交付能力或客户认证的厂商，未必能把订单转成利润。</p>
+          </div>
+          <div class="pillar-alert">
+            <span class="pillar-tag">判断三</span>
+            <h3>预测越激进，取消风险越集中</h3>
+            <p>IEA 明确提示，项目管线、融资条件和 AI 经济性都会改变需求；需要区分已签合同与排队申请。</p>
+          </div>
+        </div>
+      </div>
+      <div class="span-12">
+        <p class="method-note">风险提示：数据中心需求预测对模型效率、AI 商业化回报、利率和融资条件高度敏感；电网排队项目也可能包含重复申请或尚未落地的规划。资本开支预测不等于已形成订单。</p>
+      </div>
+    </div>
+  </section>
+
+  <aside class="pull-band">
+    <span class="kicker" style="color: var(--accent-2-text);">核心判断</span>
+    <div class="pull-quote">下一轮 AI 基建的护城河，不是抢到多少 GPU，而是能否按时拿到可交付的电力。</div>
+    <p class="measure" style="margin-top: 14px;">这会把估值重心从服务器出货，推向并网许可、长期电力合同和关键电气设备的交付能力。</p>
+  </aside>
+
+  <footer class="refs">
+    <span class="kicker">参考来源与权威数据出处</span>
+    <ol class="sources-list">
+      <li>IEA, <a href="https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary">Key Questions on Energy and AI: Executive summary</a>, 2026. 访问于 2026-11-29。</li>
+      <li>IEA, <a href="https://www.iea.org/reports/powering-artificial-intelligence/executive-summary">Powering Artificial Intelligence: Executive summary</a>, 2026. 访问于 2026-11-29。</li>
+      <li>TrendForce, <a href="https://www.trendforce.com/presscenter/news/20260225-12934.html">Combined CapEx of Top Eight CSPs to Exceed $710 Billion in 2026</a>, 2026-02-25。</li>
+      <li>UNECE, <a href="https://unece.org/artificial-intelligence/press/datacentres-threaten-electricity-system-resilience-warns-unece">Datacentres threaten electricity system resilience, warns UNECE</a>, 2026-09-08.</li>
+      <li>IEA, <a href="https://www.iea.org/reports/electricity-2026/grids">Electricity 2026: Grids</a>, 2026. 用于电网接入与扩容约束的背景核对。</li>
+    </ol>
+  </footer>
+
+</main>
+</body>
+</html>

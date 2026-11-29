@@ -6,6 +6,14 @@
 
 ---
 
+## 效果展示
+
+| Deep Research | Business Finance | Consumer Editorial |
+| :---: | :---: | :---: |
+| [![Deep Research 示例](showcase/deep-research/social-3x4.png)](showcase/deep-research/report.html) | [![Business Finance 示例](showcase/business-finance/social-3x4.png)](showcase/business-finance/report.html) | [![Consumer Editorial 示例](showcase/consumer-editorial/social-3x4.png)](showcase/consumer-editorial/report.html) |
+
+---
+
 ## 核心特性
 
 * **纯静态与单文件自包含**：严禁 `<script>`、内联事件与交互表单标签；本地图片自动内联为 Base64 Data URI，除 Google Fonts 外零外部资源依赖，单个 `.html` 即可交付归档。
@@ -113,12 +121,24 @@ python scripts/scaffold.py \
   --deck "调研导语与核心结论" \
   --output report.html
 
-# 2. 一键完成图片 Base64 内联 + 静态规范与 WCAG 对比度校验
+# 2. 显式指定扩展配色；不传 --theme 时保留该 preset 的原有默认配色
+python scripts/scaffold.py \
+  --preset deep-research \
+  --theme cobalt-chalk \
+  --title "报告核心主标题" \
+  --deck "调研导语与核心结论" \
+  --output report.html
+
+# 3. 一键完成图片 Base64 内联 + 静态规范与 WCAG 对比度校验
 python scripts/build_report.py report.html
 
-# 3. 开启 Playwright 渲染级视觉审计（需提前安装 playwright 与 chromium）
+# 4. 开启 Playwright 渲染级视觉审计（需提前安装 playwright 与 chromium）
 python scripts/build_report.py report.html --visual-audit
 ```
+
+可选主题包括：`cobalt-chalk`、`swiss-red-neutral`、`forest-porcelain`、`ink-ivory`、`claret-paper`、`anthropic-orange-blue`。主题与版式解耦，`--preset` 负责字体与版面，`--theme` 只替换颜色 token。
+
+`anthropic-orange-blue` 为源模板色彩的忠实映射，橙色 `#C06A3F` 与蓝色 `#6A9BCC` 未作加深处理，因此作为文字色时不满足现有 AAA 对比度校验；其余扩展主题均通过静态校验。使用该主题时，构建需显式加 `--no-strict`。
 
 如需启用 `--visual-audit` 渲染级视觉审计（检查 SVG 文字裁切/重叠、缩放比例及横向溢出）：
 

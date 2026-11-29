@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Labubu 退潮之后，潮玩消费开始回到门店</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Tier 2 Balanced · Consumer, Lifestyle & Brand Editorial Preset */
+:root {
+  --paper: #FFF1E5;
+  --band: #F4E3D3;
+  --ink: #302B27;
+  --ink2: #4A433D;
+  --mute: #554C44;
+  --hair: #D6C4B3;
+  --accent: #990F3D;
+  --accent-text: #990F3D;
+  --accent-2: #0F5499;
+  --accent-2-text: #0B3F73;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; -webkit-font-smoothing: antialiased; background: var(--paper); color: var(--ink); }
+body {
+  font-family: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  font-size: 15.5px;
+  line-height: 1.78;
+  color: var(--ink2);
+  background: var(--paper);
+  overflow-x: clip;
+}
+
+.page {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 68px clamp(24px, 9.5vw, 112px) 96px;
+}
+
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 24px; }
+.span-12 { grid-column: span 12; }
+.span-8  { grid-column: span 8; }
+.span-6  { grid-column: span 6; }
+.span-4  { grid-column: span 4; }
+.measure { max-width: 68ch; }
+
+.kicker, .sec-kicker {
+  display: block;
+  font-family: "IBM Plex Mono", "Noto Sans SC", monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--accent-text);
+  margin-bottom: 12px;
+}
+
+h1, h2 { font-family: "Instrument Serif", "Noto Serif SC", Georgia, serif; color: var(--ink); text-wrap: balance; }
+h1 { font-size: clamp(34px, 4.6vw, 52px); font-weight: 700; line-height: 1.18; letter-spacing: -0.015em; margin-bottom: 18px; }
+h2 { font-size: clamp(23px, 2.5vw, 31px); font-weight: 700; line-height: 1.3; margin-bottom: 16px; }
+h3 { font-family: "Noto Sans SC", sans-serif; font-size: 16.5px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+p { max-width: 68ch; color: var(--ink2); margin-bottom: 16px; }
+p:last-child { margin-bottom: 0; }
+a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+
+.hero { padding-bottom: 46px; border-bottom: 2px solid var(--ink); }
+.hero-main { align-items: end; }
+.deck { font-size: 17.5px; line-height: 1.68; color: var(--ink2); max-width: 62ch; }
+.emphasis-block { border-left: 2px solid var(--accent); padding: 4px 0 4px 22px; }
+.emphasis-num { font-family: "Instrument Serif", "Noto Serif SC", serif; font-size: clamp(48px, 5.4vw, 68px); font-weight: 600; line-height: 1.05; color: var(--accent-text); white-space: nowrap; margin-bottom: 8px; }
+.emphasis-cap { font-size: 13.5px; color: var(--mute); line-height: 1.54; }
+
+section { padding: 52px 0; border-bottom: 1px solid var(--hair); }
+section.no-border { border-bottom: none; }
+
+figure { margin: 30px 0 8px; padding-top: 18px; border-top: 1px solid var(--hair); width: 100%; }
+.fig-head { margin-bottom: 16px; }
+.fig-title { font-size: 16.5px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.fig-sub { font-size: 13px; color: var(--mute); }
+figure svg { display: block; width: 100%; height: auto; overflow: visible; }
+figcaption { margin-top: 12px; font-size: 12.5px; color: var(--mute); }
+
+.pull-band { margin: 0 calc(-1 * clamp(24px, 9.5vw, 112px)) 48px; padding: 48px clamp(24px, 9.5vw, 112px); background: var(--band); border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
+.pull-quote { font-family: "Instrument Serif", "Noto Serif SC", serif; font-size: clamp(22px, 2.6vw, 31px); line-height: 1.4; color: var(--ink); max-width: 56ch; text-wrap: balance; }
+
+footer.refs { padding-top: 38px; border-top: 2px solid var(--ink); }
+.sources-list { column-count: 2; column-gap: 36px; padding-left: 22px; font-size: 12.5px; line-height: 1.66; color: var(--mute); }
+.sources-list li { margin-bottom: 8px; break-inside: avoid; }
+
+@media (max-width: 960px) {
+  .span-8, .span-6, .span-4 { grid-column: span 12; }
+  .emphasis-block { border-left: none; border-top: 2px solid var(--accent); padding: 14px 0 0; margin-top: 18px; }
+  .sources-list { column-count: 1; }
+}
+</style>
+
+<style id="theme-palette">
+:root {
+  --paper: #FFF1E5;
+  --band: #F4E3D3;
+  --band-deep: #EAD3BF;
+  --ink: #302B27;
+  --ink2: #4A433D;
+  --mute: #554C44;
+  --hair: #D6C4B3;
+  --accent: #990F3D;
+  --accent-soft: #C26980;
+  --accent-text: #990F3D;
+  --accent-2: #0F5499;
+  --accent-2-text: #0B3F73;
+}
+</style>
+<style id="editorial-custom">
+.page {
+  max-width: 1360px;
+  padding: 56px clamp(24px, 8.2vw, 108px) 88px;
+}
+
+.hero {
+  padding-bottom: 32px;
+}
+
+h1 {
+  font-size: clamp(38px, 4.35vw, 56px);
+  line-height: 1.14;
+  letter-spacing: -0.022em;
+  margin-bottom: 15px;
+}
+
+.keep {
+  white-space: nowrap;
+}
+
+h2 {
+  font-size: clamp(23px, 2.4vw, 30px);
+  line-height: 1.28;
+}
+
+.deck {
+  max-width: 58ch;
+  font-size: 17px;
+  line-height: 1.66;
+}
+
+.emphasis-block {
+  padding: 3px 0 3px 18px;
+}
+
+.emphasis-num {
+  font-size: clamp(50px, 5.5vw, 72px);
+  letter-spacing: -0.03em;
+}
+
+.emphasis-cap {
+  max-width: 26ch;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 26px;
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--hair);
+  font-family: "IBM Plex Mono", "Noto Sans SC", monospace;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--mute);
+}
+
+.hero-meta strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+section {
+  padding: 38px 0;
+}
+
+.section-copy {
+  grid-column: span 8;
+}
+
+.margin-note {
+  grid-column: span 4;
+  align-self: end;
+  padding-top: 12px;
+  border-top: 2px solid var(--accent-2);
+}
+
+.note-label,
+.fact-label,
+.method-label {
+  display: block;
+  margin-bottom: 6px;
+  font-family: "IBM Plex Mono", "Noto Sans SC", monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--accent-2-text);
+}
+
+.margin-note p {
+  margin-bottom: 8px;
+  font-size: 13px;
+  line-height: 1.62;
+}
+
+.margin-note p:last-child {
+  margin-bottom: 0;
+}
+
+figure {
+  margin: 20px 0 4px;
+  padding-top: 15px;
+}
+
+.fig-head {
+  margin-bottom: 13px;
+}
+
+.fig-title {
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.fig-sub {
+  font-size: 12.5px;
+  line-height: 1.58;
+}
+
+figcaption {
+  margin-top: 9px;
+  font-size: 12px;
+  line-height: 1.56;
+}
+
+.fact-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 20px;
+}
+
+.fact-item {
+  padding-top: 11px;
+  border-top: 1px solid var(--hair);
+}
+
+.fact-item strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.fact-item p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--mute);
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 22px;
+}
+
+.table-caption {
+  margin-bottom: 9px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+thead th {
+  padding: 10px 14px 10px 0;
+  border-bottom: 1px solid var(--ink);
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  vertical-align: bottom;
+}
+
+tbody td {
+  padding: 10px 14px 10px 0;
+  border-bottom: 1px solid var(--hair);
+  color: var(--ink2);
+  vertical-align: top;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+td.lead {
+  color: var(--ink);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+td.num,
+th.num {
+  font-family: "IBM Plex Mono", "Noto Sans SC", monospace;
+  color: var(--ink);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.pillar-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 26px;
+}
+
+.pillar {
+  padding-top: 14px;
+  border-top: 1px solid var(--hair);
+}
+
+.pillar:nth-child(2) {
+  border-top: 2px solid var(--accent);
+}
+
+.pillar:nth-child(3) {
+  border-top: 2px solid var(--accent-2);
+}
+
+.pillar-label {
+  display: block;
+  margin-bottom: 7px;
+  font-family: "IBM Plex Mono", "Noto Sans SC", monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+.pillar:nth-child(3) .pillar-label {
+  color: var(--accent-2-text);
+}
+
+.pillar h3 {
+  margin-bottom: 7px;
+}
+
+.pillar p {
+  font-size: 13.5px;
+  line-height: 1.68;
+}
+
+.pull-band {
+  margin: 4px calc(-1 * clamp(24px, 8.2vw, 108px)) 40px;
+  padding-top: 110px;
+  padding-bottom: 112px;
+}
+
+.pull-quote {
+  font-size: clamp(21px, 2.35vw, 29px);
+}
+
+.pull-caption {
+  max-width: 62ch;
+  margin-top: 14px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--mute);
+}
+
+footer.refs {
+  padding-top: 34px;
+}
+
+.sources-list {
+  font-size: 12px;
+}
+
+.sources-list a {
+  overflow-wrap: anywhere;
+}
+
+.method-note {
+  max-width: 78ch;
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--hair);
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--mute);
+}
+
+@media (max-width: 960px) {
+  .section-copy,
+  .margin-note {
+    grid-column: span 12;
+  }
+
+  .pillar-row {
+    grid-template-columns: 1fr;
+  }
+
+  .fact-pair {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+</style>
+</head>
+<body>
+<main class="page">
+
+  <header class="hero">
+    <div class="grid hero-main">
+      <div class="span-8">
+        <span class="kicker">消费观察 · 潮玩与零售</span>
+        <h1>Labubu 退潮之后，<span class="keep">潮玩消费</span>开始回到门店</h1>
+        <p class="deck">泡泡玛特的季度公告给出了一个更具体的切口：整体收益同比下降 45%–50%，中国线下只下降 5%–10%。当线上交易的热度先退，门店重新成为潮玩最慢、也最稳的一层。</p>
+        <div class="hero-meta">
+          <span><strong>公告</strong> 2026.10.27</span>
+          <span><strong>口径</strong> 未经审计，同比</span>
+          <span><strong>边界</strong> 公司未披露单一 IP 拆分</span>
+        </div>
+      </div>
+      <div class="span-4">
+        <div class="emphasis-block">
+          <div class="emphasis-num">≈40pp</div>
+          <div class="emphasis-cap">中国线上与线下收益同比降幅差，按公告区间中值估算；不是公司披露指标。</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="lead-section">
+    <div class="grid">
+      <div class="section-copy">
+        <span class="sec-kicker">同一市场，两种速度</span>
+        <h2>线上跌幅达到线下的四倍以上，潮玩消费正在回到可触摸的场域</h2>
+        <p>同一家公司在同一个市场，线上收益同比减少 45%–50%，线下只减少 5%–10%。这并不能证明消费者从线上迁移到了线下；它更像一个警示：当价格与稀缺预期降温，交易驱动的需求先收缩，门店的即时体验反而成了缓冲垫。</p>
+      </div>
+      <div class="margin-note">
+        <span class="note-label">读法</span>
+        <p>线上区间中值约 -47.5%，线下约 -7.5%，两者相差约 40 个百分点。</p>
+        <p>公告只披露同比区间，不解释原因，也不拆分单一 IP 或品类。</p>
+      </div>
+      <figure class="span-12">
+        <div class="fig-head">
+          <div class="fig-title">中国线上仍在深度收缩，线下门店只出现轻微回落</div>
+          <div class="fig-sub">条形向左延伸表示同比下降。深色段为公告区间下限，浅色延伸段补足区间上限</div>
+        </div>
+        <svg viewBox="0 0 900 246" width="100%" role="img" aria-label="中国线上与线下渠道收益同比降幅对比">
+          <text x="0" y="14" font-family="IBM Plex Mono, Noto Sans SC, monospace" font-size="11.5" font-weight="600" fill="var(--mute)">同比收益变动（%）</text>
+          <text x="900" y="14" text-anchor="end" font-family="IBM Plex Mono, Noto Sans SC, monospace" font-size="11.5" fill="var(--mute)">2026Q3 vs 2025Q3</text>
+
+          <g stroke="var(--hair)" stroke-width="1">
+            <line x1="660" y1="38" x2="660" y2="182" stroke-dasharray="2 5" />
+            <line x1="560" y1="38" x2="560" y2="182" stroke-dasharray="2 5" />
+            <line x1="460" y1="38" x2="460" y2="182" stroke-dasharray="2 5" />
+            <line x1="360" y1="38" x2="360" y2="182" stroke-dasharray="2 5" />
+            <line x1="260" y1="38" x2="260" y2="182" stroke-dasharray="2 5" />
+          </g>
+          <line x1="760" y1="34" x2="760" y2="190" stroke="var(--ink)" stroke-width="1.4" />
+
+          <text x="0" y="58" font-size="13.5" font-weight="600" fill="var(--ink)">中国线上</text>
+          <text x="0" y="76" font-size="11.5" fill="var(--mute)">电商、小程序与内容渠道</text>
+          <rect x="260" y="45" width="500" height="22" fill="var(--accent)" fill-opacity="0.2" />
+          <rect x="310" y="45" width="450" height="22" fill="var(--accent)" fill-opacity="0.52" />
+          <rect x="260" y="45" width="50" height="22" fill="var(--accent)" />
+          <text x="248" y="61" text-anchor="end" font-family="IBM Plex Mono, Noto Sans SC, monospace" font-size="13" font-weight="600" fill="var(--accent-text)">−45%～−50%</text>
+
+          <text x="0" y="126" font-size="13.5" font-weight="600" fill="var(--ink)">中国线下</text>
+          <text x="0" y="144" font-size="11.5" fill="var(--mute)">门店与机器人商店</text>
+          <rect x="660" y="113" width="100" height="22" fill="var(--accent-2)" fill-opacity="0.2" />
+          <rect x="710" y="113" width="50" height="22" fill="var(--accent-2)" fill-opacity="0.52" />
+          <rect x="660" y="113" width="50" height="22" fill="var(--accent-2)" />
+          <text x="648" y="129" text-anchor="end" font-family="IBM Plex Mono, Noto Sans SC, monospace" font-size="13" font-weight="600" fill="var(--accent-2-text)">−5%～−10%</text>
+
+          <g font-family="IBM Plex Mono, Noto Sans SC, monospace" font-size="11.5" fill="var(--mute)" text-anchor="middle">
+            <text x="760" y="212">0%</text>
+            <text x="660" y="212">−10%</text>
+            <text x="560" y="212">−20%</text>
+            <text x="460" y="212">−30%</text>
+            <text x="360" y="212">−40%</text>
+            <text x="260" y="212">−50%</text>
+          </g>
+          <text x="0" y="235" font-size="11.5" fill="var(--mute)">负值越长，收缩越深</text>
+        </svg>
+        <figcaption>数据来源：泡泡玛特《2026 年第三季度最新业务更新》，2026-10-27。所有数字均为未经审计的同比区间。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <aside class="pull-band">
+    <span class="kicker" style="color: var(--accent-2-text);">编辑部观点</span>
+    <div class="pull-quote">“当线上的价格发现停止，消费者重新用脚投票。门店留下的不是库存，而是一次可以触摸的犹豫。”</div>
+    <p class="pull-caption">这不是对单一爆款的判决。它更接近一种零售提醒：交易热度会撤得很快，体验关系则撤得更慢。</p>
+  </aside>
+
+  <section>
+    <span class="sec-kicker">区域与渠道分层</span>
+    <h2>海外市场先降温，中国门店仍是最慢的一层</h2>
+    <p class="measure">整体收益下降并非均匀发生。中国区相对抗跌，亚太与美洲的同比降幅却达到 65%–75%。这更像高基数下的同步回落，而不是单一区域的需求消失。</p>
+    <div class="table-wrap">
+      <div class="table-caption">表 1：2026 年第三季度收益同比变动</div>
+      <table>
+        <thead>
+          <tr>
+            <th>范围</th>
+            <th class="num">同比变动</th>
+            <th>公告可观察到的差异</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="lead">全球整体</td>
+            <td class="num">−45%～−50%</td>
+            <td>集团层面同步收缩，未披露单一 IP 拆分。</td>
+          </tr>
+          <tr>
+            <td class="lead">中国</td>
+            <td class="num">−25%～−30%</td>
+            <td>跌幅明显小于亚太与美洲，但线上仍承压。</td>
+          </tr>
+          <tr>
+            <td class="lead">亚太（除中国）</td>
+            <td class="num">−65%～−70%</td>
+            <td>2025 年高基数回落最明显。</td>
+          </tr>
+          <tr>
+            <td class="lead">美洲</td>
+            <td class="num">−70%～−75%</td>
+            <td>区域波动最大，不能外推为全球常态。</td>
+          </tr>
+          <tr>
+            <td class="lead">欧洲及其他</td>
+            <td class="num">−50%～−55%</td>
+            <td>接近集团整体跌幅。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <span class="sec-kicker">消费属性拆解</span>
+    <h2>先消失的通常不是玩具，而是玩具身上的交易属性</h2>
+    <p class="measure">Labubu 是这一轮潮玩热的公众符号，却不是这份季度公告的口径。公司没有披露单一 IP 数据，因此这里讨论的是潮玩消费结构：当价格发现放缓，交易属性先退，体验与陪伴属性留下，线下场景的韧性也因此更高。</p>
+    <figure>
+      <div class="fig-head">
+        <div class="fig-title">潮玩需求正在从“能不能转手”回到“愿不愿意停留”</div>
+        <div class="fig-sub">横轴为日常体验强度，纵轴为交易属性强度。这是编辑部用于讨论渠道差异的概念框架，不是消费者调研测量</div>
+      </div>
+      <svg viewBox="0 0 900 360" width="100%" role="img" aria-label="潮玩消费交易属性与日常体验属性分析框架">
+        <rect x="450" y="220" width="410" height="110" fill="var(--band)" fill-opacity="0.65" />
+        <line x1="40" y1="220" x2="860" y2="220" stroke="var(--hair)" stroke-width="1.5" />
+        <line x1="450" y1="30" x2="450" y2="330" stroke="var(--hair)" stroke-width="1.5" />
+        <text x="450" y="19" text-anchor="middle" font-size="12" font-weight="600" fill="var(--mute)">↑ 交易属性更强</text>
+        <text x="860" y="208" text-anchor="end" font-size="12" font-weight="600" fill="var(--mute)">日常体验更强 →</text>
+
+        <text x="40" y="60" font-size="14" font-weight="600" fill="var(--ink)">投机型抢购</text>
+        <text x="40" y="80" font-size="12" fill="var(--mute)">价格信号主导，来得快，退得也快</text>
+        <circle cx="40" cy="98" r="3" fill="var(--accent)" />
+        <line x1="52" y1="98" x2="190" y2="98" stroke="var(--accent)" stroke-width="1" stroke-opacity="0.45" />
+
+        <text x="860" y="60" text-anchor="end" font-size="14" font-weight="600" fill="var(--ink)">社群型收藏</text>
+        <text x="860" y="80" text-anchor="end" font-size="12" fill="var(--mute)">身份认同与交换需求同时存在</text>
+        <circle cx="860" cy="98" r="3" fill="var(--accent)" />
+        <line x1="860" y1="98" x2="710" y2="98" stroke="var(--accent)" stroke-width="1" stroke-opacity="0.45" />
+
+        <text x="40" y="265" font-size="14" font-weight="600" fill="var(--ink)">冲动型购买</text>
+        <text x="40" y="285" font-size="12" fill="var(--mute)">缺体验，也缺持续复购的纽带</text>
+
+        <text x="860" y="265" text-anchor="end" font-size="14" font-weight="600" fill="var(--accent-2-text)">日常型陪伴</text>
+        <text x="860" y="285" text-anchor="end" font-size="12" fill="var(--mute)">门店、触摸、搭配与礼物场景</text>
+        <text x="860" y="311" text-anchor="end" font-family="IBM Plex Mono, Noto Sans SC, monospace" font-size="11.5" font-weight="600" fill="var(--accent-2-text)">线下韧性更强</text>
+      </svg>
+      <figcaption>框架说明：象限位置用于拆解消费属性，不对应公司收入、客单价、复购率或市场份额；公告未披露这些细分数据。</figcaption>
+    </figure>
+  </section>
+
+  <section class="no-border">
+    <span class="sec-kicker">零售含义</span>
+    <h2>门店的机会，不是把货摆得更满，而是把选择变得更好玩</h2>
+    <p class="measure">线上跌幅远高于线下，并不意味着门店天然安全。它只说明门店仍拥有一种线上难以复制的能力：让人看见、触摸、比较，并在现场完成一次没有价格焦虑的选择。要把这种韧性变成长期能力，重点不在加大陈列，而在重新组织体验、供给与价格秩序。</p>
+    <div class="pillar-row">
+      <div class="pillar">
+        <span class="pillar-label">体验密度</span>
+        <h3>把“逛”重新做成内容</h3>
+        <p>新品、搭配、礼物与社群活动需要形成可停留的路径，而不是把门店变成一排货架。</p>
+      </div>
+      <div class="pillar">
+        <span class="pillar-label">供给节奏</span>
+        <h3>少一点稀缺叙事，多一点可预期</h3>
+        <p>当补货与价格不再被投机预期主导，普通消费者才愿意把购买重新当作日常选择。</p>
+      </div>
+      <div class="pillar">
+        <span class="pillar-label">线上角色</span>
+        <h3>从抢购入口回到内容与会员</h3>
+        <p>线上不必承担全部交易热度。它更适合做发现、内容、预约和会员关系，把冲动留给门店。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="refs">
+    <span class="kicker">来源与方法</span>
+    <ol class="sources-list">
+      <li>泡泡玛特国际集团有限公司：《2026 年第三季度最新业务更新》，香港交易所，2026-10-27。<a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1027/2026102700268.pdf">公告 PDF</a></li>
+    </ol>
+    <p class="method-note"><span class="method-label">方法说明</span>线上与线下降幅差按公告区间中值计算：线上约 -47.5%，线下约 -7.5%，相差约 40 个百分点。报告中的“交易属性退潮”“回到门店”等表述属于编辑部分析，不是公司对原因的解释，也不代表单一 IP 的实际表现。</p>
+  </footer>
+
+</main>
+</body>
+</html>

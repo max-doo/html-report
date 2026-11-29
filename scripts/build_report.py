@@ -17,6 +17,11 @@ import sys
 from inline_assets import inline_images
 from validate_report import validate_html
 
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+if hasattr(sys.stderr, "reconfigure"):
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
 
 def run_visual_audit(html_path: str, screenshots_dir: str | None = None) -> tuple[bool, list[str]]:
     try:
