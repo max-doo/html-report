@@ -18,8 +18,8 @@
 
 * **纯静态与单文件自包含**：严禁 `<script>`、内联事件与交互表单标签；本地图片自动内联为 Base64 Data URI，除 Google Fonts 外零外部资源依赖，单个 `.html` 即可交付归档。
 * **出版级零卡片版式**：采用 `1360px–1440px` 受控流体 12 列网格与 `68–72ch` 黄金阅读行宽，依靠留白节距、发丝线与双阶浅底（`--paper` / `--band`）组织信息层级，避免粗糙的卡片堆砌。
-* **题材驱动预设与色彩克制**：内置 `deep-research`、`business-finance`、`consumer-editorial` 三套预设及四级调性矩阵，遵循 85/10/5 色彩配比、中文字体性格映射与 WCAG AAA 对比度底线。
-* **编辑级内联 SVG 与自动校验流水线**：内置五大题材图解路由与单色系编码规范，配套脚手架生成、Base64 封装、静态规则校验及可选 Playwright 渲染审计（检测 SVG 裁切、文字重叠与断行）。
+* **题材驱动预设、扩展色板与双阶/暗色通栏**：内置 `deep-research`、`business-finance`、`consumer-editorial` 与经典纯白 `editorial-white` 四套预设及 6 套解耦 `--theme` 配色，内置真满幅 `.pull-band` 与 `.band-dark` 转折带。
+* **A4 打印安全与三态校验流水线**：全预设严格隔离 `@media screen` 与完整 `@media print`（避免导出 PDF 塌缩为单栏或图表腰斩）；配套安全压缩 Base64 内联、分级静态校验（安全红线永不可豁免）与 Playwright 三态视觉审计（桌面 1440px / A4 打印态 / 移动 390px，自动回退系统 Chrome/Edge）。
 
 ---
 
@@ -114,14 +114,14 @@ git clone --depth 1 https://github.com/max-doo/html-report.git "$HOME\.gemini\co
 基础脚手架、Base64 内联与静态规范校验仅依赖 **Python 3.10+ 标准库**，无需安装第三方包。
 
 ```bash
-# 1. 生成题材脚手架（可选预设：deep-research | business-finance | consumer-editorial）
+# 1. 生成题材脚手架（可选：deep-research | business-finance | consumer-editorial | editorial-white）
 python scripts/scaffold.py \
   --preset deep-research \
   --title "报告核心主标题" \
   --deck "调研导语与核心结论" \
   --output report.html
 
-# 2. 显式指定扩展配色；不传 --theme 时保留该 preset 的原有默认配色
+# 2. 显式指定扩展配色；不传 --theme 时保留该 preset 的原有默认配色（--dark-* 不受影响）
 python scripts/scaffold.py \
   --preset deep-research \
   --theme cobalt-chalk \
@@ -129,16 +129,16 @@ python scripts/scaffold.py \
   --deck "调研导语与核心结论" \
   --output report.html
 
-# 3. 一键完成图片 Base64 内联 + 静态规范与 WCAG 对比度校验
+# 3. 一键完成安全压缩 Base64 内联 + 分级规范校验
 python scripts/build_report.py report.html
 
-# 4. 开启 Playwright 渲染级视觉审计（需提前安装 playwright 与 chromium）
-python scripts/build_report.py report.html --visual-audit
+# 4. 开启 Playwright 三态视觉审计（桌面 1440px + A4 打印态 + 移动 390px），可选导出 A4 PDF
+python scripts/build_report.py report.html --visual-audit --pdf report.pdf
 ```
 
-可选主题包括：`cobalt-chalk`、`swiss-red-neutral`、`forest-porcelain`、`ink-ivory`、`claret-paper`、`anthropic-orange-blue`。主题与版式解耦，`--preset` 负责字体与版面，`--theme` 只替换颜色 token。
+可选主题包括：`cobalt-chalk`、`swiss-red-neutral`、`forest-porcelain`、`ink-ivory`、`claret-paper`、`anthropic-orange-blue`。主题与版式解耦，`--preset` 负责字体与版面，`--theme` 只替换浅色颜色 token。
 
-`anthropic-orange-blue` 为源模板色彩的忠实映射，橙色 `#C06A3F` 与蓝色 `#6A9BCC` 未作加深处理，因此作为文字色时不满足现有 AAA 对比度校验；其余扩展主题均通过静态校验。使用该主题时，构建需显式加 `--no-strict`。
+`anthropic-orange-blue` 为源模板色彩的忠实映射，橙色 `#C06A3F` 与蓝色 `#6A9BCC` 未作加深处理，因此作为文字色时不满足 AAA 对比度校验；其余扩展主题均通过静态校验。使用该主题时，构建请显式加 `--allow-contrast-warnings`（仅豁免对比度错误，安全红线永不可豁免）。
 
 如需启用 `--visual-audit` 渲染级视觉审计（检查 SVG 文字裁切/重叠、缩放比例及横向溢出）：
 
